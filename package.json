@@ -1,0 +1,6 @@
+﻿{
+  "name": "claimcheck",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node cli.js", "test": "node --test" }
+}

@@ -1,0 +1,32 @@
+﻿*{box-sizing:border-box}
+body{margin:0;background:#f6f7f2;color:#172d29;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(1040px,92%);margin:auto}
+header,footer,nav,h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #d5ded6;font-size:21px}
+header span,footer button{background:#125947;color:white;border-radius:9px;padding:5px 10px}
+a,small{color:#12644d;font:bold 13px monospace}
+main{padding:48px 0 80px}
+h1{font:normal clamp(36px,5vw,64px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:12px 0}
+p,nav,footer{color:#536760;margin:6px 0}
+nav,footer{font-size:14px}
+nav{margin:30px 0 16px}
+button{font:inherit;font-weight:600;color:inherit;cursor:pointer;background:white;border:1px solid #d3ddd7;padding:6px 13px;border-radius:24px}
+button:hover,.active{background:#d7efe4;color:#125947;border-color:#125947}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:650}
+textarea,article{background:white;border:1px solid #d8dfda;border-radius:14px;width:100%;padding:18px}
+textarea{display:block;resize:vertical;min-height:170px;font:normal 16px/1.6 system-ui;color:inherit;margin-top:9px}
+footer{grid-column:1/-1}
+footer button{padding:13px 24px;font-size:16px}
+h2{margin:32px 0 18px;letter-spacing:-.03em}
+h2 span,strong{font:600 13px system-ui;letter-spacing:0;padding:5px 10px;border-radius:6px}
+h2 span:first-child{margin-left:auto}
+.supported{color:#126143;background:#ddf5e8}
+.contradicted{color:#a02d29;background:#ffe8e5}
+.unsupported{color:#815014;background:#fff1cd}
+article{margin:12px 0;padding:22px;overflow-wrap:anywhere}
+strong{float:right;text-transform:capitalize}
+h3{margin:0;font-size:18px}
+blockquote{margin:14px 0 0;border-left:3px solid #99b8ad;padding:6px 14px;color:#405952;font-size:15px}
+@media(max-width:680px){form{grid-template-columns:1fr}strong{float:none;display:inline-block;margin-bottom:10px}h2 span:first-child{margin-left:0}main{padding-top:26px}}
