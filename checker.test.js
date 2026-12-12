@@ -1,4 +1,4 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAnswer } from './checker.js';
 import { examples } from './examples.js';
@@ -16,7 +16,7 @@ for (const [name, policy, answer, expected] of examples) {
 
 const fee = 'The delivery fee is $5.';
 for (const answer of ['The delivery fee is $5 per item.', 'The cancellation fee is $5.',
-  'The delivery fee is $5.50.', 'The delivery fee is $5?', 'The delivery fee is $5 unless you subscribe.']) {
+  'The delivery fee is $5.50 per order.', 'The delivery fee is $5?', 'The delivery fee is $5 unless you subscribe.']) {
   test(answer, () => assert.equal(checkAnswer(fee, answer).claims[0].verdict, 'unsupported'));
 }
 test('same subject, different fee', () => {

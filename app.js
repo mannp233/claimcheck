@@ -1,8 +1,9 @@
-﻿import { examples } from './examples.js';
+import { examples } from './examples.js';
 import { checkAnswer } from './checker.js';
 
 const $ = selector => document.querySelector(selector);
 const output = $('section');
+const status = $('aside');
 function add(parent, tag, text, cls = '') {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -15,6 +16,7 @@ function review() {
   output.replaceChildren();
   try {
     const {counts, claims} = checkAnswer($('#policy').value, $('#answer').value);
+    status.textContent = claims.length + ' reviewed · ' + (claims.length - counts.supported) + ' need attention';
     const heading = add(output, 'h2', 'Claim review');
     for (const [key, n] of Object.entries(counts))
       add(heading, 'span', n + ' ' + key, key);
@@ -28,12 +30,13 @@ function review() {
         add(card, 'blockquote', label + ' · §' + e.id + '   “' + e.text + '”');
       }
     }
-  } catch (e) { output.textContent = e.message; }
+  } catch (e) { status.textContent = e.message; }
 }
 
 $('form').onsubmit = e => { e.preventDefault(); review(); };
 $('form').oninput = () => {
   output.replaceChildren();
+  status.textContent = '';
   $('nav .active')?.classList.remove('active');
 };
 for (const [name, policy, answer] of examples) {
@@ -46,4 +49,5 @@ for (const [name, policy, answer] of examples) {
     review();
   };
 }
+$('form button').disabled = false;
 $('nav button').click();

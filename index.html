@@ -1,7 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>ClaimCheck · Policy review</title>
 <link rel="stylesheet" href="style.css">
 <header><b><span>✓</span> ClaimCheck</b><a href="https://github.com/mannp233/claimcheck">View source ↗</a></header>
@@ -10,12 +12,14 @@
 <h1>Can the policy back it up?</h1>
 <p>Check each claim in a support reply. Your text stays in this browser.</p>
 <nav aria-label="Load example">Try an example</nav>
-<form>
-<label>Reference policy<textarea id="policy" required></textarea></label>
-<label>AI answer<textarea id="answer" required></textarea></label>
-<footer><span>Rule-based · Unverified claims need review</span><button>Check answer →</button></footer>
+<noscript>Enable JavaScript to run the checker locally.</noscript>
+<form autocomplete="off">
+<label>Reference policy<textarea id="policy" spellcheck="false" required></textarea></label>
+<label>AI answer<textarea id="answer" spellcheck="false" required></textarea></label>
+<footer><span>English · One complete statement per line · Review before sending</span><button disabled>Check answer →</button></footer>
 </form>
-<section aria-live="polite"></section>
+<aside aria-live="polite"></aside>
+<section aria-label="Claim review"></section>
 </main>
 <script type="module" src="app.js"></script>
 </html>
